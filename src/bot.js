@@ -174,7 +174,7 @@ bot.callbackQuery(/^service:(.+)$/, async (ctx) => {
   );
 });
 
-bot.on("message:successful_payment", async (ctx) => {
+bot.on("pre_checkout_query", async (ctx) => {\n  await ctx.answerPreCheckoutQuery(true);\n});\n\nbot.on("message:successful_payment", async (ctx) => {
   const payment = ctx.message.successful_payment;
   const orders = readOrders();
   const order = orders.find((o) => o.id === payment.invoice_payload);
